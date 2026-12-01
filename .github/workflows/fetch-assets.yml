@@ -13,9 +13,8 @@ jobs:
       - name: Download images
         run: |
           mkdir -p assets
-          for f in hero.webp c9-detail.webp permanent.webp tree.webp install.webp og.jpg favicon.svg; do
-            curl -fsSL -A "Mozilla/5.0" "https://helios-lights.higgsfield.app/assets/$f" -o "assets/$f"
-          done
+          curl -fsSL "https://d2ol7oe51mr4n9.cloudfront.net/user_3LNp5GcKTu3Pa05Jd5Htu8hoRgT/02a26e32-b761-4e62-9ee7-03f429e46052.zip" -o /tmp/assets.zip
+          unzip -o /tmp/assets.zip -d assets
           ls -la assets
       - name: Commit images
         run: |
