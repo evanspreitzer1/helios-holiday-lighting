@@ -20,9 +20,9 @@
     g.setAttribute("transform", "translate(" + x + " " + top + ")");
     var cap = document.createElementNS(NS, "rect");
     cap.setAttribute("x", "-3.5"); cap.setAttribute("width", "7"); cap.setAttribute("height", "7");
-    cap.setAttribute("rx", "1.2"); cap.setAttribute("fill", "#22324A");
+    cap.setAttribute("rx", "1.2"); cap.setAttribute("fill", "#183324");
     var bulb = document.createElementNS(NS, "path");
-    bulb.setAttribute("class", "bulb");
+    bulb.setAttribute("class", "bulb b" + (i % 3));
     bulb.setAttribute("d", "M0 6.5c6.2 3.2 8 10.4 0 20.3-8-9.9-6.2-17.1 0-20.3Z");
     bulb.style.transitionDelay = i * 70 + "ms";
     g.appendChild(cap); g.appendChild(bulb);
