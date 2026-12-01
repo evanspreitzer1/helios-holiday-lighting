@@ -80,16 +80,20 @@ body.hx { background: var(--ink); color: var(--bone); font-family: var(--body); 
 .lights.on .bulb.b2 { fill: #62c266; filter: drop-shadow(0 0 5px rgba(98, 194, 102, 0.95)) drop-shadow(0 0 14px rgba(98, 194, 102, 0.55)); }
 
 /* Trust strip */
-.trust { border-top: 1px solid var(--line); background: var(--ink2); }
-.trust-in { display: grid; grid-template-columns: repeat(2, 1fr); }
-@media (min-width: 900px) { .trust-in { grid-template-columns: repeat(4, 1fr); } }
-.trust-item { display: grid; gap: 4px; padding: 26px 20px 26px 0; position: relative; padding-left: 22px; }
-.trust-item::before { content: ""; position: absolute; left: 0; top: 33px; width: 9px; height: 9px; border-radius: 50%; }
-.trust-item:nth-child(3n+1)::before { background: #e8383b; box-shadow: 0 0 10px rgba(232, 56, 59, 0.8); }
-.trust-item:nth-child(3n+2)::before { background: #f7c25a; box-shadow: 0 0 10px rgba(247, 194, 90, 0.8); }
-.trust-item:nth-child(3n)::before { background: #62c266; box-shadow: 0 0 10px rgba(98, 194, 102, 0.8); }
-.trust-item strong { font-weight: 700; font-size: 1rem; }
-.trust-item span { color: var(--mute); font-size: 0.9rem; }
+.trust { background: var(--ink2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.trust-in { display: grid; grid-template-columns: 1fr; }
+.trust-item { display: flex; align-items: center; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+.trust-item:first-child { border-top: 0; }
+.trust-item div { display: grid; gap: 3px; }
+.trust-item strong { font-weight: 700; font-size: 1rem; line-height: 1.25; }
+.trust-item span { color: var(--mute); font-size: 0.9rem; line-height: 1.35; }
+.trust-bulb { flex: none; filter: drop-shadow(0 0 7px rgba(255, 255, 255, 0.25)); }
+@media (min-width: 900px) {
+  .trust-in { grid-template-columns: repeat(4, 1fr); }
+  .trust-item { padding: 32px 28px; border-top: 0; border-left: 1px solid var(--line); justify-content: flex-start; }
+  .trust-item:first-child { border-left: 0; padding-left: 0; }
+  .trust-item:last-child { padding-right: 0; }
+}
 
 /* Process */
 .process { list-style: none; padding: 0; margin: 72px 0 0; display: grid; gap: 48px; position: relative; }
