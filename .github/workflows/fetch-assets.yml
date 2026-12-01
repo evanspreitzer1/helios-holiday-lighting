@@ -1,0 +1,26 @@
+name: Fetch site images
+on:
+  push:
+    paths: [".github/workflows/fetch-assets.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download images
+        run: |
+          mkdir -p assets
+          for f in hero.webp c9-detail.webp permanent.webp tree.webp install.webp og.jpg favicon.svg; do
+            curl -fsSL -A "Mozilla/5.0" "https://helios-lights.higgsfield.app/assets/$f" -o "assets/$f"
+          done
+          ls -la assets
+      - name: Commit images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || git commit -m "Add site images"
+          git push
