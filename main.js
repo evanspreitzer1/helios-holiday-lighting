@@ -78,6 +78,10 @@
     })
       .then(function (r) { if (!r.ok) throw new Error("bad status"); return r.json(); })
       .then(function () {
+        // Meta Pixel: count a Lead only after the request actually went through.
+        if (typeof window.fbq === "function") {
+          window.fbq("track", "Lead", { content_name: "Quote request", content_category: payload.service });
+        }
         var first = v("name").split(" ")[0];
         document.getElementById("form-wrap").innerHTML =
           '<div class="form sent" role="status"><h3>Thanks, ' +
@@ -93,3 +97,9 @@
       });
   });
 })();
+
+// Meta Pixel: count taps on the phone number as a Contact.
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest('a[href^="tel:"]');
+  if (a && typeof window.fbq === "function") window.fbq("track", "Contact", { content_name: "Phone call" });
+});
