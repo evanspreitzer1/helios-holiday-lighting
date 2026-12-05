@@ -1,36 +1,3 @@
-// Signature light string: draw the bulbs, then light them one by one.
-(function () {
-  var svg = document.getElementById("lights");
-  if (!svg) return;
-  var NS = "http://www.w3.org/2000/svg";
-  var top = 6, gap = 60, count = 25;
-  var d = "M0 " + top, prev = 0, xs = [];
-  for (var i = 0; i < count; i++) xs.push(20 + i * gap);
-  xs.forEach(function (x) {
-    d += " Q " + (prev + x) / 2 + " " + (top + 16) + " " + x + " " + top;
-    prev = x;
-  });
-  d += " Q " + (prev + 1460) / 2 + " " + (top + 16) + " 1460 " + top;
-  var wire = document.createElementNS(NS, "path");
-  wire.setAttribute("d", d);
-  wire.setAttribute("class", "wire");
-  svg.appendChild(wire);
-  xs.forEach(function (x, i) {
-    var g = document.createElementNS(NS, "g");
-    g.setAttribute("transform", "translate(" + x + " " + top + ")");
-    var cap = document.createElementNS(NS, "rect");
-    cap.setAttribute("x", "-3.5"); cap.setAttribute("width", "7"); cap.setAttribute("height", "7");
-    cap.setAttribute("rx", "1.2"); cap.setAttribute("fill", "#183324");
-    var bulb = document.createElementNS(NS, "path");
-    bulb.setAttribute("class", "bulb b" + (i % 3));
-    bulb.setAttribute("d", "M0 6.5c6.2 3.2 8 10.4 0 20.3-8-9.9-6.2-17.1 0-20.3Z");
-    bulb.style.transitionDelay = i * 70 + "ms";
-    g.appendChild(cap); g.appendChild(bulb);
-    svg.appendChild(g);
-  });
-  setTimeout(function () { svg.classList.add("on"); }, 250);
-})();
-
 // Quote form: validate, then email the request through FormSubmit.
 (function () {
   var form = document.getElementById("quote-form");
@@ -86,7 +53,7 @@
         document.getElementById("form-wrap").innerHTML =
           '<div class="form sent" role="status"><h3>Thanks, ' +
           first.replace(/[<>&"]/g, "") +
-          '.</h3><p class="lede" style="margin:0 auto">We got your request and will reach out soon to set up a time to look at your home.</p></div>';
+          '.</h3><p>We got your request and will be in touch soon.</p></div>';
       })
       .catch(function () {
         btn.disabled = false;
